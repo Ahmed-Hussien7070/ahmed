@@ -1,4 +1,4 @@
-const V = 'mba-review-v5';
+const V = 'mba-review-v8';
 const FILES = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const FILES = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/maskable-512.png",
+  "./icons/apple-touch-icon.png",
   "./downloads/review-fn.docx",
   "./downloads/review-fn.pdf",
   "./downloads/review-hr.docx",

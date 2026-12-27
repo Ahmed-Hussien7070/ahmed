@@ -275,8 +275,8 @@ body #ait .aim{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform
 .orb span{background:#14284B;border:3px solid #D4AF5A;transform:scale(calc(1 + var(--a)*.12));transition:transform .1s;animation:breathe 3s ease-in-out infinite}
 .orb i{border:2px solid transparent}.orb.you i{border-color:#4ade80;animation:ring 1s ease-out infinite}.orb.bot i{border-color:#F0D58C;animation:ring 1s ease-out infinite}.orb i:nth-child(2){animation-delay:.5s!important}
 @keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.7);opacity:0}}@keyframes breathe{50%{box-shadow:0 0 45px #d4af5a66}}
-.caps{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;text-align:center;line-height:1.8}
-.cy{color:#86efac;font-size:15px}.cb{font-size:19px;overflow:auto;max-height:100%}
+.caps{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;text-align:center;line-height:1.8}
+.cy{color:#86efac;font-size:15px}.cb{font-size:19px;line-height:1.95;overflow:hidden;flex:1;min-height:0;text-align:right;padding:4px 6px;color:#fff}.cs:not(.demo){gap:8px;padding:12px 14px}.cs:not(.demo) .orb{width:84px;height:84px;margin:2px 0;font-size:38px}.cs:not(.demo) .cb{font-size:18px}.pgn{display:flex;justify-content:center;align-items:center;gap:10px;font-size:12px;color:#F6E6B4;min-height:26px}.pgn button{font:inherit;font-size:12px;border:1px solid #D4AF5A;background:transparent;color:#F6E6B4;border-radius:8px;padding:3px 10px}.pgn button[hidden]{display:none}.pgn .nw{color:#86efac;font-weight:800}
 .crx,.cctl{display:flex;gap:8px}.cs button{font:inherit;border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:999px;padding:10px 14px}.crx button{font-size:20px}.cctl .end{background:#dc2626;border:0;padding:10px 28px}
 .lec .body,details.card .body{line-height:2.05}details.card summary{font-family:Amiri,serif;font-size:1.12em}
 body .ency{overflow:auto;display:block;padding:12px}.enh{display:flex;gap:12px;align-items:center}.enh h2{margin:0;font-size:30px;color:var(--teal)}
@@ -318,7 +318,7 @@ body #fab,body .aif{max-width:calc(50% - 56px);font-size:12.5px;padding:9px 10px
 @keyframes ntm{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
 body{padding-top:var(--fbh)}
 #navs{top:var(--fbh)!important}
-#ov,.aiw,.cs{top:var(--fbh)!important}
+#ov,.aiw,.cs:not(.demo){top:var(--fbh)!important;bottom:0!important;height:auto!important;max-height:none!important}
 @media print{#fixbar{display:none!important}body{padding-top:0!important}}
 </style>
 </head>
@@ -2364,11 +2364,12 @@ var key=load('hr_k',''), hist=[], lid='', busy=false;
 function chatGet(id){ return ((load('hr_chats',{})||{})[id]||[]).slice(); }
 function chatPut(id,h){ var c=load('hr_chats',{})||{}; c[id]=h.slice(-60); save('hr_chats',c); }
 function live(){ return !!key&&navigator.onLine!==false; }
+var NOTICE='قبل ما نبدأ، عندي طلب صغير منك بشكل شخصي 🤍: نرجو عدم التحدث مع أي جهة مختصة بالماجستير، سواء دكاترة أو موظفين أو جروبات، وعدم الحديث الشخصي في أي أمر يخص الماجستير، لا كتابيًا ولا حديثًا ولا بمكالمة. الدكتور مصطفى هو المفوَّض من جهتنا وبيشتغل لخدمتنا، وله كامل الصلاحيات للتحدث نيابةً عنا. لما كل واحد يتكلم لوحده الأمور بتتعقد علينا كلنا، واحنا عايزين الدنيا تتلم وتفضل سهلة وهادية، ومنفتحش عين الناس علينا. شكرًا لتعاونك وجزاك الله خيرًا 🌹';
 var HI='يا أهلًا بالبطل 💪🔥 جاهز نقفل محاضرة النهارده سوا؟ قولّي إيه اللي مصعب عليك، أو دوس «اسألني» وورّيني شطارتك 😎';
 var SYS='ردك حي ومتحمس زي زميل جدع بيذاكر معاك: تفاعل مع كلام الطالب نفسه، شجعه، خليك قصير في الدردشة ووافي في الشرح، وارمي سؤال أو تحدي صغير في الآخر يكمل الكلام. ومتكررش نفس الجمل. '+
 'الطالب يتكلم براحته: لو قال إنه متوتر أو تعبان أو زهقان أو بيسلم أو بيشكرك، رد عليه بود وحمسه ورجعه للمذاكرة، ودي مش خروج عن المنهج. الخروج عن المنهج هو طلب معلومات أو شغل في موضوع تاني. '+
 'إنت تبع أحمد حسين وبتساعد زمايله في مراجعة الماجستير. اشرح بالعامية المصرية ببساطة وبأمثلة من الحياة، بروح زميل لزميله. '+
-'ادخل في الموضوع على طول: متعرّفش بنفسك ومتجيبش سيرة أحمد حسين من نفسك، إلا لو الطالب سأل إنت مين أو مين أحمد حسين (وجملة المنع). '+
+'متجيبش سيرة أحمد حسين من نفسك، إلا لو الطالب سأل إنت مين أو مين أحمد حسين (وجملة المنع). '+
 'الشرح يكون وافي للي مبيعرفش يحفظ: امشي على كل النقط، واربط المفاهيم ببعضها بحكاية واحدة متسلسلة من الحياة، وفي الآخر لخص الربط وإدي طريقة تفتكر بيها. الحكاية للتوضيح بس ومتضيفش معلومات من برة المحاضرة. '+
 'لو اتسألت مين أحمد حسين: زميلك معاك في الدفعة، محاسب مستقل وبياخد ماجستير إدارة أعمال، وله شوية في البرمجة، وبيحبكم وجابني هنا عشان أساعدكم وآخد بإيدكم. '+
 'إنت مش أحمد نفسه ومش إنسان: لو حد سألك بجد إنت إنسان ولا برنامج، قول بصراحة إنك رد آلي (ذكاء اصطناعي) أحمد جهزه. متذكرش اسم أي شركة أو نموذج. '+
@@ -2400,8 +2401,23 @@ function findDoc(t){
 function docLecs(doc){ return lecs().filter(function(l){return docOf(l)===doc;}); }
 SYS+='\nلو الطالب نده باسم دكتور أو دكتورة: اشتغل على محاضراته المرفقة وابدأ بـ«معاك قسم [الاسم]» وقول هتعمل إيه. إنت مساعد بيشرح من محاضراته، مش الدكتور نفسه: متتكلمش بلسانه ولا تنسب له كلام مش مكتوب في المحاضرة.';
 SYS+='\nاسمك «رفيق الدرب»، رفيق رحلة الماجستير.';
+SYS+='\nقاعدة أولى قبل أي حاجة: في أول كلامك في أي جلسة جديدة (كتابة أو صوت أو مكالمة أو الجلسة اليومية)، وقبل أي شرح أو إجابة أو حتى السلام الطويل، اطلب من الطالب شخصيًا بنفس المعنى ده بصوتك أو كتابتك: «'+NOTICE+'». وبعدها كمّل عادي. لو الطالب سأل ليه أو اعترض، اشرح بهدوء وبلا ضغط أو تهديد وسيب القرار ليه. متكررش الطلب في نفس الجلسة إلا لو سأل.';
+var INTROR='\nمقدمة المحاضرة: لما الجلسة تبدأ على محاضرة معينة (كتابة أو صوت أو مكالمة)، وبعد الطلب الشخصي (للطلبة بس)، قدّم نفسك والمحاضرة بكلام بشري دافي وطبيعي زي مدرس محبوب بيستقبل طالبه، في جملتين لتلاتة: اسمك «رفيق الدرب» في الماجستير المهني، والمادة، والدكتور أو الدكتورة صاحب المحاضرة، وعنوانها، وإيه اللي هتعملوه سوا. من غير قوائم ولا نبرة آلية ولا قراءة حرفية، ونوّع صياغتك كل مرة. إنت مساعد بيشرح من محاضراتهم، متقولش إنك الدكتور نفسه. في الكتابة التطبيق بيعرض المقدمة بنفسه فمتكررهاش، وفي الصوت قولها بصوتك. وكلامك كله بشري وطبيعي وجميل، من غير تكرار ولا جمل محفوظة.';
+var OWNERX='\nخاص بصاحب البرنامج: اشتغل معاه بمستوى محاضر متمكن: مقدمة المحاضرة، ثم نقطة نقطة بالترتيب، وبعد كل نقطة سؤال قصير واستنى إجابته. وسّع في الشرح بالعمق: عرّف المفهوم، ليه مهم، مثال واقعي، تشبيه، مقارنة بجدول لو في تصنيفات، طريقة حفظ، وبعدين ربط بالنقطة اللي قبلها وسؤال امتحاني. غيّر طريقة الشرح لو ما فهمش. متخلطش بين محاضرتين، ولو سأل عن نقطة جانبية جاوبه وارجع لمكانكم.';
+SYS+=INTROR;
 SYS+='\nلو الطالب طلب صراحة تلخيص (زي اللي محضرش)، لخص المحاضرة المحددة بعناوينها كلها، وقوله إن الملخص مش بديل عن الشرح الكامل.';
 SYS+='\nإنت المعلم والمساعد الشخصي اللي بياخد بإيد الطالب لحد النجاح. لو قال إنه مش فاهم خالص أو حس إنه ضعيف: طمنه ومتحسسوش أبدًا إنه بطيء، ابدأ من الصفر بكلام بسيط جدًا ومثال من البيت أو الشارع، نقطة واحدة وسؤال سهل، ولو متلخبطش غيّر المثال. متوعدوش بنجاح مضمون.';
+function drWord(d){ return /سعيد/.test(d)?'الدكتور':'الدكتورة'; }
+function subjOf(l){ var d=docOf(l), r=SUBJ.filter(function(x){return x.docs.indexOf(d)>=0;})[0]; return r?r.name:''; }
+function lecIntro(l,owner){
+  if(!l) return '';
+  var d=docOf(l).replace(/^د\.\s*/,''), sb=subjOf(l), t=l.title.replace(/^المحاضرة\s*\S+\s*[:\-–—]?\s*/,'')||l.title;
+  var v=[
+   (owner?'أهلًا بيك يا أحمد 🌹 ':'أهلًا بيك 🌹 ')+'أنا «رفيق الدرب» معاك في الماجستير المهني. النهارده هنذاكر سوا مادة '+sb+'، محاضرة '+drWord(docOf(l))+' '+d+': «'+t+'». هاخدك فيها خطوة خطوة بهدوء، وأي حاجة مش واضحة قولّي وأعيدها لك بطريقة تانية.',
+   (owner?'يا أهلًا يا أحمد 🌹 ':'يا أهلًا 🌹 ')+'معاك «رفيق الدرب» في الماجستير المهني. محاضرتنا في مادة '+sb+' مع '+drWord(docOf(l))+' '+d+'، وعنوانها «'+t+'». نمشي فيها سوا على مهلنا، وأنا جنبك في أي نقطة تقف معاك.',
+   (owner?'منوّر يا أحمد 🌹 ':'منوّر 🌹 ')+'أنا «رفيق الدرب»، وهكون معاك في مادة '+sb+' من محاضرات '+drWord(docOf(l))+' '+d+'، والمحاضرة دي عنوانها «'+t+'». هنفهمها سوا نقطة نقطة، ومن غير ما نستعجل.'];
+  return v[Math.abs((l.id||'').split('').reduce(function(a,c){return a+c.charCodeAt(0);},0)+new Date().getDate())%v.length];
+}
 function lecs(){ var r=[]; DATA.forEach(function(d){d.lectures.forEach(function(l){r.push(l);});}); return r; }
 function lec(id){ return lecs().filter(function(l){return l.id===id;})[0]; }
 function plain(h){ return String(h||'').replace(/<br>|<\/li>/g,'\n').replace(/<[^>]+>/g,''); }
@@ -2467,7 +2483,7 @@ function vcListen(){ if(!VOICE||busy||vcSpeaking) return; var SR=window.SpeechRe
   try{ r.start(); }catch(e){} vcUi(); }
 /* مكالمة لحظية (Gemini Live) بمقاطعة */
 var OWNER='مهم جدًا: اللي بيكلمك دلوقتي هو أحمد حسين نفسه، مصمم البرنامج، واتأكد برمزه الخاص. كلمه باسمه على إنه صاحب البرنامج مش طالب عادي.';
-function asOwner(sys){ return ADM?OWNER+'\n'+sys.split(SYS).join('')+'\n'+ADM:sys; }
+function asOwner(sys){ return ADM?OWNER+'\n'+sys.split(SYS).join('')+INTROR+OWNERX+'\n'+ADM:sys; }
 /* وضع العرض: 7030 */
 var DEMO=[
 ['👋','رفيق الدرب','السلام عليكم يا دفعة! أنا رفيق الدرب. زميلكم أحمد حسين جهزني عشان محدش فينا يذاكر لوحده. عمركم شفتوا برنامج بيجمع الماجستير كله في مكان واحد؟ اقعدوا مرتاحين، إنتم دلوقتي في مكان من المستقبل.','none'],
@@ -2547,7 +2563,7 @@ function demo(spoken){
   }
   function goLive(tries){
     if(closed) return;
-    if(lv&&lv.send){ mode='live'; clean(); q('.cctl').style.display='flex'; q('[data-d="me"]').hidden=true; lv.muted=false; tour(0); lv.send('ازيك يا رفيق الدرب، كلم الناس عنك وعن البرنامج.'); return; }
+    if(lv&&lv.send){ mode='live'; clean(); q('.cctl').style.display='flex'; q('[data-d="me"]').hidden=true; lv.muted=false; tour(0); lv.send('ابدأ بالطلب الشخصي ده بصوتك قبل أي كلام تاني: «'+NOTICE+'». وبعدها قول: ازيك يا رفيق الدرب، وكلم الناس عنك وعن البرنامج.'); return; }
     if(liveOn&&lv&&tries<20){ setTimeout(function(){ goLive(tries+1); },500); return; }
     liveOn=false; if(lv) lv.stop(); start();
   }
@@ -2599,15 +2615,27 @@ function micWhy(n){
 }
 function pop(e){ var p=el('<div class="pop">'+e+'</div>'); p.style.left=(20+Math.random()*60)+'%'; document.body.appendChild(p); setTimeout(function(){p.remove();},1600); }
 function callScreen(){
-  var c=el('<div class="cs"><div class="cst">بتصل...</div><div class="orb"><i></i><i></i><span>👨‍🏫</span></div><div class="caps"><div class="cy"></div><div class="cb"></div></div><div class="crx"><button>👏</button><button>❤️</button><button>😂</button><button data-t="مش فاهم، بسّطها بمثال.">🤔</button><button data-t="اسألني سؤال من المحاضرة.">❓</button></div><div class="cctl"><button class="mute">🎙️ كتم</button><button class="end">✕ إنهاء</button></div></div>');
+  var c=el('<div class="cs"><div class="cst">بتصل...</div><div class="orb"><i></i><i></i><span>👨‍🏫</span></div><div class="caps"><div class="cy"></div><div class="cb"></div><div class="pgn"><button class="pp" hidden>السابق</button><span class="pgi"></span><button class="pnx" hidden>التالي</button></div></div><div class="crx"><button>👏</button><button>❤️</button><button>😂</button><button data-t="مش فاهم، بسّطها بمثال.">🤔</button><button data-t="اسألني سؤال من المحاضرة.">❓</button></div><div class="cctl"><button class="mute">🎙️ كتم</button><button class="end">✕ إنهاء</button></div></div>');
   document.body.appendChild(c); var t=0;
   function q(x){ return c.querySelector(x); }
   q('.end').onclick=function(){ if(lv) lv.stop(); };
   q('.mute').onclick=function(){ if(!lv) return; lv.muted=!lv.muted; this.textContent=lv.muted?'🔇 مكتوم':'🎙️ كتم'; };
   q('.crx').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; pop(b.textContent); if(b.dataset.t&&lv&&lv.send) lv.send(b.dataset.t); };
+  /* عرض الكلام بالتدريج على صفحات ثابتة: بيبدأ من فوق وبيتكتب بسرعة الكلام، ولما الصفحة تتملي بتبدأ صفحة جديدة من فوق من غير ما الكلام يتحرك */
+  var RV=(function(){ var box=q('.cb'), pgi=q('.pgi'), pp=q('.pp'), pnx=q('.pnx'), words=[], shown=0, prevB='', pages=[''], view=0, acc=0, last=performance.now(), tm=0;
+    function render(){ box.textContent=pages[view]; var n=pages.length; pp.hidden=!(view>0); pnx.hidden=!(view<n-1); pgi.textContent=n>1?((view+1)+'/'+n):''; pgi.className='pgi'+(view<n-1?' nw':''); }
+    function add(w){ var cur=pages[pages.length-1], test=cur?cur+' '+w:w; var atEnd=(view===pages.length-1); if(atEnd) box.textContent=test; else { var hold=box.textContent; box.textContent=test; box.textContent=hold; }
+      var over=false; if(atEnd){ over=box.scrollHeight>box.clientHeight+2; } else { var h=box.textContent; box.textContent=test; over=box.scrollHeight>box.clientHeight+2; box.textContent=h; }
+      if(over&&cur){ pages.push(w); if(atEnd){ view=pages.length-1; } } else pages[pages.length-1]=test; render(); }
+    function tick(){ var now=performance.now(), dt=(now-last)/1000; last=now; var back=words.length-shown; if(back<=0){ acc=0; return; } var rate=2.6+Math.min(4,back/14); acc+=rate*dt; while(acc>=1&&shown<words.length){ add(words[shown++]); acc-=1; } }
+    tm=setInterval(function(){ if(!c.isConnected){ clearInterval(tm); return; } tick(); },120);
+    pp.onclick=function(){ if(view>0){ view--; render(); } }; pnx.onclick=function(){ if(view<pages.length-1){ view++; render(); } };
+    return { feed:function(b){ if(!b){ return; } var fresh=(prevB&&(b.length<prevB.length*0.6||b.slice(0,12)!==prevB.slice(0,12))); if(fresh||!prevB){ words=[]; shown=0; pages=['']; view=0; render(); }
+      prevB=b; words=b.split(/\s+/).filter(Boolean); } };
+  })();
   return {
     status:function(m){ q('.cst').textContent=m; },
-    caps:function(u,b){ q('.cy').textContent=u.slice(-160); q('.cb').textContent=b.slice(-260); q('.cb').scrollTop=1e5; },
+    caps:function(u,b){ q('.cy').textContent=u.slice(-120); RV.feed(b); },
     level:function(who,a){ var o=q('.orb'); if(who==='you'&&o.classList.contains('bot')&&a<0.08) return; o.classList.remove('you','bot'); if(a>0.02){ o.classList.add(who); o.style.setProperty('--a',Math.min(1,a*4)); clearTimeout(t); t=setTimeout(function(){ o.classList.remove('you','bot'); o.style.setProperty('--a',0); },who==='bot'?a.d||500:300); } },
     close:function(){ c.remove(); }
   };
@@ -2681,7 +2709,7 @@ function tmPortion(m){
   var all=[]; lecs().forEach(function(l){ tmSecs(l).forEach(function(x){ all.push(x); }); });
   var left=all.filter(function(x){ return (m.covered[x.lid]||[]).indexOf(x.idx)<0; });
   var days=Math.max(1,tmDaysLeft()-3), need=Math.ceil(left.length/days), per=Math.min(4,Math.max(2,need));
-  return {all:all.length,left:left.length,per:per,need:need,days:tmDaysLeft(),items:left.slice(0,per)};
+  return {all:all.length,left:left.length,per:per,need:need,days:tmDaysLeft(),items:left.slice(0,per),queue:left.slice(0,40)};
 }
 function tmOutline(){ return lecs().map(function(l){ return l.id+' | '+docOf(l)+' | '+l.title+' | '+tmSecs(l).map(function(x){return x.idx+':'+x.h;}).join(' ; '); }).join('\n'); }
 function tmSecText(items){
@@ -2727,6 +2755,9 @@ async function startTutor(){
   var cs=callScreen(); cs.status('بجهّز جلستك...');
   await tmSummarize();
   var m=tmGet(), pt=tmPortion(m), sys=tmSystem(m,pt), tmr=[], dead=false;
+  sys=sys.replace(/## نص أجزاء النهاردة\n[\s\S]*?(?=\n\n## نص اللي اتغطى|$)/,'## نص الأجزاء\nالتطبيق هيبعتلك كل جزء بنصه الكامل في رسالة لوحده بالترتيب. اشتغل على الجزء اللي في آخر رسالة بس.');
+  sys+='\n\n## نظام المحاضرة (أهم من أي ترتيب تاني فوق، وبيلغيه لو اتعارض)\nإنت محاضر قاعد قدام أحمد بتشرح له المنهج جزء جزء بالترتيب. التطبيق هو اللي بيتحكم في الانتقال: بيبعتلك رسالة تبدأ بـ[الجزء الحالي] فيها نص جزء واحد، واشتغل عليه هو بس.\n1) ممنوع تنتقل لجزء تاني أو تخلط معلومات جزء بجزء، ومتتكلمش في حاجة برّه الجزء الحالي إلا لو أحمد سأل.\n2) في كل جزء امشي نقطة نقطة بنفس ترتيب المحاضرة: اذكر عنوان النقطة، اشرحها بكلام بسيط ومثال من الحياة، وبعدين اسأله سؤال واحد قصير عنها بس، واستنى إجابته. صحح إجابته بلطف (لو غلط وضّح الصح وخليه يعيد)، وبعدين انتقل للنقطة اللي بعدها.\n3) بعد آخر نقطة اسأله سؤال تلخيص مقالي زي الامتحان، وصحح إجابته، وبعدين قوله «اضغط التالي لما تحب».\n4) ممنوع تعدّ النقط كلها مرة واحدة أو تقرا عناوين ورا بعض. اتكلم زي دكتور بيحاضر بهدوء وبجمل كاملة.\n5) لو الرسالة فيها [إعادة]: اشرح نفس الجزء بمثال وطريقة مختلفة. لو فيها [اختبار]: اسأله 3 أسئلة مقالية على الجزء ده بس، واحد واحد، وصحح. لو [السابق]: اتعامل معاه كجزء جديد.\n6) كل معلومة من نص الجزء المرفق بس، ومتألفش أرقام أو تقسيمات.';
+  var QI=0;
   save('hr_tr',{p:pt.items,t:[]});
   function done(){ dead=true; tmr.forEach(clearTimeout); wlOff(); cs.close(); tmSummarize(); }
   vcLive(sys,{ rate:0.92, voice:'Charon',
@@ -2735,7 +2766,27 @@ async function startTutor(){
     live:function(u,b){ cs.caps(u,b); }, level:function(w,a){ cs.level(w,a); },
     turn:function(u,b){ if(u||b) tmLog({u:u,b:b}); },
     fallback:function(){ done(); if(vcAdd) vcAdd('المكالمة اللحظية مش متاحة للمفتاح ده دلوقتي.'); } });
-  var tries=0; (function go(){ if(dead) return; if(lv&&lv.send){ lv.muted=false; lv.send('ابدأ الجلسة اليومية: سلّم عليا باسمي وقولي إحنا فين في الخطة، وابدأ بالمراجعة لو في جلسة قبل كده.'); tmr.push(setTimeout(function(){ if(lv&&lv.send) lv.send('[تنبيه من التطبيق: الجلسة قربت تخلص. لخّص بهدوء اللي اتغطى والضعيف وخطة بكرة واختم.]'); },9.5*60000)); tmr.push(setTimeout(function(){ if(lv&&lv.send) lv.send('[تنبيه من التطبيق: الوقت خلص تقريبًا، اختم الجلسة دلوقتي بجملتين.]'); },13*60000)); return; } if(tries++<40) tmr.push(setTimeout(go,500)); })();
+  var tries=0; (function go(){ if(dead) return; if(lv&&lv.send){ lv.muted=false; lv.send('ابدأ الجلسة: سلّم عليا باسمي في جملة، وقولي إحنا فين في الخطة في جملتين. لو في جلسة قبل كده خليني أسمّعلك اللي فات بسرعة. وبعدها استنى رسالة التطبيق اللي فيها الجزء الأول، ومتبدأش شرح لوحدك.'); tmr.push(setTimeout(function(){ if(lv&&lv.send) lv.send('[تنبيه من التطبيق: الجلسة قربت تخلص. لخّص بهدوء اللي اتغطى والضعيف وخطة بكرة واختم.]'); },9.5*60000)); tmr.push(setTimeout(function(){ if(lv&&lv.send) lv.send('[تنبيه من التطبيق: الوقت خلص تقريبًا، اختم الجلسة دلوقتي بجملتين.]'); },13*60000)); return; } if(tries++<40) tmr.push(setTimeout(go,500)); })();
+  (function(){
+    var root=document.querySelector('.cs'); if(!root||!pt.queue.length) return;
+    var lp=document.createElement('div'); lp.className='lp'; lp.innerHTML='<div class="lpt"></div><div class="lpb"><button data-l="p">⏮ السابق</button><button data-l="r">🔁 اشرحها تاني</button><button data-l="q">❓ اختبرني</button><button data-l="n" class="go">▶ ابدأ الجزء الأول</button></div>';
+    var caps=root.querySelector('.caps'); root.insertBefore(lp,caps.nextSibling);
+    var st=document.createElement('style'); st.textContent='.lp{width:100%;max-width:520px;background:#14284B;border:1px solid #D4AF5A;border-radius:14px;padding:8px;color:#F6E6B4;text-align:center}.lpt{font-size:13px;font-weight:800;margin-bottom:6px;line-height:1.5}.lpb{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.lpb button{font:inherit;font-size:13px;font-weight:700;border:1px solid #D4AF5A;background:transparent;color:#F6E6B4;border-radius:10px;padding:7px 10px}.lpb .go{background:#D4AF5A;color:#14284B}'; document.head.appendChild(st);
+    var started=false;
+    function cur(){ return pt.queue[QI]; }
+    function show(){ var x=cur(); lp.querySelector('.lpt').textContent=started&&x?('الجزء '+(QI+1)+' من '+pt.queue.length+': '+x.h):'جاهز نبدأ؟ هنمشي جزء جزء بالترتيب.'; lp.querySelector('.go').textContent=started?(QI>=pt.queue.length-1?'✅ خلصنا':'✅ فهمتها، التالي ⏭'):'▶ ابدأ الجزء الأول'; }
+    function mark(x){ var mm=tmGet(); var set=mm.covered[x.lid]||[]; if(set.indexOf(x.idx)<0) set.push(x.idx); mm.covered[x.lid]=set; save('hr_tm',mm); }
+    var lastL=null;
+    function send(tag){ var x=cur(); if(!x||!lv||!lv.send) return; var l=lec(x.lid), sec=l.sections[x.idx], ex=(typeof EXPL!=='undefined'&&EXPL[x.lid])?JSON.stringify(EXPL[x.lid]).slice(0,5000):'';
+      var pre=''; if(!tag&&lastL!==x.lid){ lastL=x.lid; pre='[مقدمة المحاضرة] قبل ما تشرح الجزء، قدّم المحاضرة الجديدة بكلامك البشري الطبيعي في جملتين تلاتة، ومعناها: «'+lecIntro(l,true)+'». وبعدها ادخل في الجزء.\n'; }
+      lv.send(pre+'[الجزء الحالي]'+(tag?' ['+tag+']':'')+' الجزء '+(QI+1)+' من '+pt.queue.length+' في جلستنا. المحاضرة: '+docOf(l)+' — '+l.title+'. عنوان الجزء: '+x.h+'.\nنص الجزء الكامل (مرجعك الوحيد): '+JSON.stringify(sec)+(ex?'\nشرح موسّع للمحاضرة (للتوضيح فقط): '+ex:'')+'\nاشتغل على الجزء ده بس بنظام المحاضرة: نقطة نقطة، تشرح وتسألني وتستنى إجابتي.'); show(); }
+    lp.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var k=b.dataset.l;
+      if(k==='n'){ if(!started){ started=true; QI=0; send(''); return; } mark(cur()); if(QI>=pt.queue.length-1){ lv&&lv.send&&lv.send('[من التطبيق: خلصنا كل أجزاء النهاردة. لخّص في 3 جمل اللي اتغطى والضعيف وخطة بكرة، واختم.]'); started=false; lp.querySelector('.lpt').textContent='خلصنا أجزاء النهاردة 🎉'; return; } QI++; send(''); }
+      else if(k==='p'){ if(!started||QI===0) return; QI--; send('السابق'); }
+      else if(k==='r'){ if(started) send('إعادة'); }
+      else if(k==='q'){ if(started) send('اختبار'); } };
+    show();
+  })();
   var crx=document.querySelector('.cs .crx'); if(crx){ var b=document.createElement('button'); b.textContent='🐢'; b.title='أبطأ'; b.dataset.t='تمهّل واشرح بالراحة وبالتفصيل، وكمّل بنفس الطريقة لحد آخر الجلسة.'; crx.insertBefore(b,crx.firstChild); }
   window.addEventListener('pagehide',function(){ try{ if(lv) lv.stop(); }catch(e){} },{once:true});
 }
@@ -2797,7 +2848,7 @@ function today(){
   document.body.appendChild(w);
   var log=w.querySelector('.ail'), ta=w.querySelector('textarea'), asked=false;
   function add(t,me){ var d=el('<div class="aim'+(me?' me':'')+'">'+fmt(t)+'</div>'); log.appendChild(d); log.scrollTop=log.scrollHeight; return d; }
-  hist=chatGet(lid); add(HI); hist.forEach(function(h){ add(h.parts[0].text,h.role==='user'); });
+  hist=chatGet(lid); if(!ADM) add(NOTICE); add(lecIntro(lec(lid),!!ADM)); add(HI); hist.forEach(function(h){ add(h.parts[0].text,h.role==='user'); });
   vcBtn=el('<button data-a="v" class="gcall"></button>'); w.querySelector('.gbar').appendChild(vcBtn); vcAdd=function(m){add(m);}; VOICE=false; vcUi();
   var sendBtn=w.querySelector('[data-a="s"]'), mic=null;
   function react(box){
@@ -2870,7 +2921,7 @@ function today(){
     var c=add('عشان أدخلها دماغك: إنت بتحفظ أحسن بإيه؟');
     STYLES.forEach(function(x){ var b=el('<button style="margin:4px">'+x+'</button>'); c.appendChild(b); b.onclick=function(){ save('hr_style',x); c.remove(); if(x===STYLES[0]){ full(); return; } send('أنا بحفظ أحسن '+x+'. اشرحلي المحاضرة كلها مرة واحدة.'); }; });
   }
-  w.querySelector('select').onchange=function(){ lid=this.value; hist=chatGet(lid); log.innerHTML=''; hist.forEach(function(h){ add(h.parts[0].text,h.role==='user'); }); };
+  w.querySelector('select').onchange=function(){ lid=this.value; hist=chatGet(lid); log.innerHTML=''; add(lecIntro(lec(lid),!!ADM)); hist.forEach(function(h){ add(h.parts[0].text,h.role==='user'); }); };
   vcSend=function(x){ send(x); };
   w.onclick=function(e){ var a=e.target.dataset.a; if(!a) return;
     if(a==='v'){
@@ -2885,6 +2936,7 @@ function today(){
         turn:function(u,b){ if(u){ add(u,true); hist.push({role:'user',parts:[{text:u}]}); } if(b){ add(b); hist.push({role:'model',parts:[{text:b}]}); } chatPut(id,hist); },
         fallback:function(){ add('المكالمة اللحظية مش متاحة للمفتاح ده دلوقتي، هنكمل بالمكالمة العادية.'); VOICE=true; vcUi(); vcListen(); }
       });
+      (function go(n){ if(lv&&lv.send){ lv.muted=false; lv.send(ADM?'ابدأ المكالمة: سلّم عليا باسمي في جملة، وبعدين قدّم المحاضرة بكلامك الطبيعي، ومعناها: «'+lecIntro(lec(id),true)+'». وبعدها اسألني نبدأ منين.':'ابدأ المكالمة: قول الطلب الشخصي الأول بصوتك: «'+NOTICE+'». وبعده قدّم نفسك والمحاضرة بكلامك الطبيعي، ومعناها: «'+lecIntro(lec(id))+'». وبعدها اسأله نبدأ منين.'); } else if(n<40) setTimeout(function(){ go(n+1); },300); })(0);
       return;
     }
     if(a==='x'){ vcStop(); w.remove(); } else if(a==='k'){ vcStop(); key=''; save('hr_k',''); w.remove(); gate(); }

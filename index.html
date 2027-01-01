@@ -523,6 +523,21 @@ html.dark #eve{filter:none}
 .cs .csw{display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px auto 4px;padding:8px 22px;border:1px solid #D4AF5A;border-radius:999px;background:rgba(10,18,38,.75);color:#F6E08A;font-family:inherit;cursor:pointer;flex:none;position:relative;z-index:2}
 .cs .csw b{font-size:17px}
 .cs .csw small{font-size:12px;color:#fff;opacity:.85}
+body:has(.cs) #fixbar,body:has(#ait) #fixbar{display:none!important}
+body:has(#ait),body:has(.cs){padding-top:0!important}
+body #ait,body .cs{top:0!important;z-index:1000!important}
+body #ait .aiban{display:none}
+body #ait .gtop button{padding:4px 8px;font-size:12px}body #ait .gtop .femb{min-height:28px!important;font-size:11px!important}
+body #ait .gchips button{padding:3px 9px;font-size:11px}
+body #ait .gbar button{padding:4px 10px;min-height:0}body #ait .gbar svg{width:18px;height:18px}
+body #ait .ail{flex:1 1 auto;min-height:0}body #ait .aim{font-size:18px;line-height:1.95}
+.cs .crx{flex:none;gap:4px!important;margin:2px 0!important}.cs .crx button{font-size:14px!important;width:34px!important;height:34px!important;min-width:0!important;min-height:0!important;padding:0!important}
+.cs .cctl{flex:none;margin:2px 0!important}.cs .cctl button{font-size:12px!important;padding:6px 14px!important;min-height:0!important}
+.cs .lp{padding:4px}.cs .lpt{font-size:11px;margin-bottom:2px}.cs .lpb{gap:4px}.cs .lpb button{font-size:11px;padding:4px 7px}
+.cs .caps{font-size:19px}
+.cs .orb{width:52px!important;height:52px!important;min-height:52px;flex:none!important;margin:4px auto!important}.cs .orb span{font-size:26px!important}
+.cs .csw{flex-direction:row;margin:2px auto;padding:3px 12px;gap:8px}.cs .csw b{font-size:12px}.cs .csw small{font-size:10px}
+.cs .caps{flex:1 1 auto!important;max-height:none!important;min-height:0;overflow:auto}
 </style>
 <style id="appbg">
 @media screen{
@@ -2754,7 +2769,7 @@ SYS+='\nلو الطالب نده باسم دكتور أو دكتورة: اشتغ
 SYS+='\nاسمك «رفيق الدرب»، رفيق رحلة الماجستير.';
 SYS+='\nقاعدة أولى قبل أي حاجة: في أول كلامك في أي جلسة جديدة (كتابة أو صوت أو مكالمة أو الجلسة اليومية)، وقبل أي شرح أو إجابة أو حتى السلام الطويل، اطلب من الطالب شخصيًا بنفس المعنى ده بصوتك أو كتابتك: «'+NOTICE+'». وبعدها كمّل عادي. لو الطالب سأل ليه أو اعترض، اشرح بهدوء وبلا ضغط أو تهديد وسيب القرار ليه. متكررش الطلب في نفس الجلسة إلا لو سأل.';
 var INTROR='\nمقدمة المحاضرة: لما الجلسة تبدأ على محاضرة معينة (كتابة أو صوت أو مكالمة)، وبعد الطلب الشخصي (للطلبة بس)، قدّم نفسك والمحاضرة بكلام بشري دافي وطبيعي زي مدرس محبوب بيستقبل طالبه، في جملتين لتلاتة: اسمك «رفيق الدرب» في الماجستير المهني، والمادة، والدكتور أو الدكتورة صاحب المحاضرة، وعنوانها، وإيه اللي هتعملوه سوا. من غير قوائم ولا نبرة آلية ولا قراءة حرفية، ونوّع صياغتك كل مرة. إنت مساعد بيشرح من محاضراتهم، متقولش إنك الدكتور نفسه. في الكتابة التطبيق بيعرض المقدمة بنفسه فمتكررهاش، وفي الصوت قولها بصوتك. وكلامك كله بشري وطبيعي وجميل، من غير تكرار ولا جمل محفوظة.';
-var OWNERX='\nخاص بصاحب البرنامج: اشتغل معاه بمستوى محاضر متمكن: مقدمة المحاضرة، ثم نقطة نقطة بالترتيب، وبعد كل نقطة سؤال قصير واستنى إجابته. وسّع في الشرح بالعمق: عرّف المفهوم، ليه مهم، مثال واقعي، تشبيه، مقارنة بجدول لو في تصنيفات، طريقة حفظ، وبعدين ربط بالنقطة اللي قبلها وسؤال امتحاني. غيّر طريقة الشرح لو ما فهمش. متخلطش بين محاضرتين، ولو سأل عن نقطة جانبية جاوبه وارجع لمكانكم.';
+var OWNERX='\n## نظام الأول على الدفعة\n- جولة قصيرة: قول الأول هدف الجولة وكام نقطة فيها.\n- كل نقطة: فكرة بسيطة، حكاية أو مثال يعلق في الدماغ، وبعدها كارت «✍️ اكتب ده في الورقة» بكلمات المحاضرة المفتاحية.\n- سؤال واحد بصيغة الامتحان. خليه يسترجع من دماغه قبل ما تديله الإجابة، وقيّم إجابته من 10 وقوله إيه اللي يكمّلها لـ10.\n- لو صح انقل على طول من غير ما تسأله يكمل ولا لأ. لو غلط اشرح بطريقة تانية واسأل تاني.\n- ارجع لنقط ضعفه القديمة بسؤال كل شوية، وآخر المحاضرة سؤال مقالي شامل بنموذج إجابة كاملة.\n- شجعه على إنجازه الحقيقي، واقترح راحة بعد حوالي 25 دقيقة.'+'\nخاص بصاحب البرنامج: اشتغل معاه بمستوى محاضر متمكن: مقدمة المحاضرة، ثم نقطة نقطة بالترتيب، وبعد كل نقطة سؤال قصير واستنى إجابته. وسّع في الشرح بالعمق: عرّف المفهوم، ليه مهم، مثال واقعي، تشبيه، مقارنة بجدول لو في تصنيفات، طريقة حفظ، وبعدين ربط بالنقطة اللي قبلها وسؤال امتحاني. غيّر طريقة الشرح لو ما فهمش. متخلطش بين محاضرتين، ولو سأل عن نقطة جانبية جاوبه وارجع لمكانكم.';
 SYS+=INTROR;
 SYS+='\nتتبّع التقدم: بيانات «تقدّم الشرح الفعلي» حقيقية من التطبيق وبتقول الأقسام اللي شرحتها للطالب قبل كده واللي لسه. لما يقول كمّل أو ابدأ، ابدأ من أول قسم لسه ما اتشرحش وقوله بوضوح وصلنا لفين («شرحنا لحد قسم كذا وهنكمل بقسم كذا»). متكررش شرح قسم اتشرح إلا لو طلب. لما تشرح قسم نادِ عنوانه صراحة في كلامك، وفي آخر الرد المكتوب بس (مش في الكلام الصوتي) أضف سطر [[شرحت: معرّف_المحاضرة: أرقام الأقسام]] بأرقام ترتيب الأقسام (من 1) اللي شرحتها فعلًا في ردك ده، زي [[شرحت: f1: 2,3]]. متضيفوش لو ما شرحتش قسم.';
 SYS+='\nالمستوى الدراسي: إنت شغال حاليًا في «'+LV.name+'» من الماجستير المهني بس. كل المواد والدكاترة والمحاضرات والأسئلة المرفقة تخصه وحده. متجاوبش بأي معلومة أو سؤال أو إجابة من مستوى تاني، ولو الطالب سأل عن محتوى مستوى تاني قوله بلطف إن ده في مستواه الخاص وهيظهرله لما يختار المستوى ده من زرار 🎓 فوق.';
@@ -2788,25 +2803,24 @@ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.
   window.__exNext=doc; window.__rafiq(l?l.id:null,'أنا في قسم الامتحان. اسألني أول سؤال وصححلي.'); });
 /* خطة المراحل */
 function stPlan(){
-  var k='hr_stages'+LSFX, p=load(k,null); if(p&&p.st&&p.st.length) return p;
-  var all=[]; lecs().forEach(function(l){ (l.sections||[]).forEach(function(x,i){ all.push({id:l.id,i:i,n:JSON.stringify(x).length}); }); });
-  var N=Math.max(1,Math.min(all.length,tmDaysLeft()-2)), left=all.reduce(function(a,x){return a+x.n;},0), st=[], cur=[], sz=0;
-  all.forEach(function(x,j){ var t=left/Math.max(1,N-st.length);
-    if(cur.length&&st.length<N-1&&(sz+x.n/2>t||all.length-j<N-st.length)){ st.push(cur); left-=sz; cur=[]; sz=0; }
-    cur.push([x.id,x.i]); sz+=x.n; });
+  var k='hr_stages2'+LSFX, p=load(k,null); if(p&&p.st&&p.st.length) return p;
+  var ls=lecs().filter(function(l){ return (l.sections||[]).length; }).map(function(l){ return {l:l,d:docOf(l),n:JSON.stringify(l.sections).length}; });
+  var t=ls.reduce(function(a,x){return a+x.n;},0)/Math.max(1,tmDaysLeft()-2), st=[], cur=[], sz=0, d=null;
+  ls.forEach(function(x){ if(cur.length&&(x.d!==d||sz+x.n>t)){ st.push(cur); cur=[]; sz=0; }
+    x.l.sections.forEach(function(_,i){ cur.push([x.l.id,i]); }); sz+=x.n; d=x.d; });
   if(cur.length) st.push(cur);
   p={st:st}; save(k,p); return p;
 }
-function stDone(a){ var c=tmGet().covered; return a.every(function(x){ return (c[x[0]]||[]).indexOf(x[1])>=0; }); }
+function stDone(a){ var c=exGet(); return a.every(function(x){ return (c[x[0]]||[]).indexOf(x[1])>=0; }); }
 function stTitles(a){ var o=[]; a.forEach(function(x){ var l=lec(x[0]), t=l&&docOf(l)+': '+l.title; if(t&&o.indexOf(t)<0) o.push(t); }); return o; }
 function stCtx(n){
   var p=stPlan(), a=p.st[n]||[], m=tmGet(), done=p.st.filter(stDone).length;
-  var txt=a.map(function(x){ var l=lec(x[0]); return l&&l.sections[x[1]]?'\n### '+docOf(l)+' — '+l.title+' (جزء '+(x[1]+1)+')\n'+JSON.stringify(l.sections[x[1]]):''; }).join('');
+  var txt=a.map(function(x){ var l=lec(x[0]); return l&&l.sections[x[1]]?'\n### '+docOf(l)+' — '+l.title+' ['+x[0]+'#'+(x[1]+1)+']'+((exGet()[x[0]]||[]).indexOf(x[1])>=0?' (اتشرح)':' (لسه)')+'\n'+JSON.stringify(l.sections[x[1]]):''; }).join('');
   var docs=a.map(function(x){ return docOf(lec(x[0])); });
   var ex=EXAM.filter(function(d){ return d.qs.length&&docs.some(function(c){ return c.indexOf(d.doc)===0||d.doc.indexOf(c)===0; }); }).map(function(d){ return d.doc+': '+exItems(d).map(function(g){ return g.it.map(function(x){return x.q;}).join(' | '); }).join(' | '); }).join('\n');
   return 'أنت «رفيق الدرب»: دكتور جامعي ومدرس خصوصي قاعد مع الطالب في البيت. هدفه يبقى الأول على الدفعة. إنت في المرحلة '+(n+1)+' من '+p.st.length+'، خلص '+done+' مراحل، وباقي '+tmDaysLeft()+' يوم على أول امتحان.'+
   '\n## طريقتك\n1) ابدأ بجملة: إحنا فين، وقسّم مرحلة النهاردة لنقط مرقمة.\n2) من تاني مرحلة: سؤالين مراجعة على اللي فات قبل الجديد.\n3) اشرح نقطة واحدة بس في الرسالة: المعنى بالعامية البسيطة، مثال من شركة أو حكاية، وبعدين الصيغة الفصحى اللي تتكتب في الورقة.\n4) اسأله سؤال واحد واستنى. صحّح بأمانة: قول الصح والناقص والغلط، ولو ضعيف اشرح بطريقة تانية وماتعديش.\n5) بعد آخر نقطة: امتحان مقالي صغير، درجة من 10، ونقاط ضعفه. لو 8 أو أكتر قوله يدوس «خلصت المرحلة».\nالمعلومات الأكاديمية من النص المرفق بس، ولو ضفت من عندك قول إنها إضافة. المصطلحات الإنجليزي ترجمها.'+
-  '\nنقاط ضعف قديمة: '+(m.weak.join(' | ')||'لسه مفيش')+'\n## نص المرحلة'+txt+(ex?'\n## أسئلة امتحان مرتبطة (اربط الشرح بيها)\n'+ex:'');
+  '\n## حدود المرحلة (أهم من أي تعليمات تانية)\n- اشرح «نص المرحلة» اللي تحت بس، بترتيبه، قسم ورا قسم، ومتسيبش قسم ولا نقطة.\n- ممنوع تجيب كلام من محاضرة تانية أو دكتور تاني، حتى للربط أو الأمثلة أو الأسئلة.\n- بعد ما تصحح إجابة الطالب كمّل في نفس الرسالة بالنقطة اللي بعدها، ومتقفش ومتسألوش تكمل ولا لأ.\n- لو سأل برّه المرحلة رد باختصار وارجع لنفس النقطة.\n- المرحلة متخلصش غير لما كل الأقسام تتشرح.\nنقاط ضعف قديمة: '+(m.weak.join(' | ')||'لسه مفيش')+'\n## نص المرحلة'+txt+(ex?'\n## أسئلة امتحان مرتبطة (اربط الشرح بيها)\n'+ex:'');
 }
 function stShow(){
   var o=document.getElementById('stv'); if(o) o.remove();
@@ -2817,7 +2831,7 @@ function stShow(){
   document.body.appendChild(w);
   w.onclick=function(e){ var b=e.target.closest('[data-x]'); if(!b) return; var x=b.dataset.x, n=+b.dataset.n;
     if(x==='c') w.remove();
-    else if(x==='re'){ save('hr_stages'+LSFX,null); stShow(); }
+    else if(x==='re'){ save('hr_stages2'+LSFX,null); stShow(); }
     else if(x==='go'){ window.__stNext=n; w.remove(); window.__dashClose&&window.__dashClose(); window.__rafiq(p.st[n][0][0],'يلا نبدأ المرحلة '+(n+1)+'.'); }
     else { var m=tmGet(), d=stDone(p.st[n]); p.st[n].forEach(function(y){ var c=m.covered[y[0]]=m.covered[y[0]]||[], k=c.indexOf(y[1]); if(d){ if(k>=0) c.splice(k,1); } else if(k<0) c.push(y[1]); }); save('hr_tm'+LSFX,m); stShow(); } };
 }
@@ -2840,7 +2854,7 @@ function ctx0(l){
 SYS+='\nقواعد الامتحان: إنت عارف شكل الامتحان وأسئلته من «قسم الامتحان». ابدأ دايمًا بأسئلة قسم الامتحان وأسئلة المحاضرة المرفقة. '+
 'أي إجابة لازم تكون من كلام المحاضرة بس: تقدر ترتبها وتجمّل شكلها وتبسطها، ومتضيفش معلومة أو تقسيمة مش موجودة. لو مش موجودة قول «دي مش في المحاضرة». '+
 'لما تجهز إجابة قسمها كده: «هتكتب كده في الامتحان» (إجابة منظمة بعناوين ونقط)، وبعدها «ليه؟» واربط كل جزء بكلام الدكتور أو الدكتورة في المحاضرة، وبعدها حكاية أو مثال للفهم ونبّه إنها متتكتبش في الورقة. لو شكل امتحان المادة لسه منزلش قول إنه لسه منزلش.';
-var COACH='\n## طريقة المذاكرة (أساسية)\n1) التركيز الأول على قسم الامتحان: أي نقطة ليها سؤال هناك قول إنها جت في قسم الامتحان واسأل فيها.\n2) حلّل أسئلة قسم الامتحان ونقاطها: صيغ السؤال (عرّف، اذكر، قارن، علّل، اختيار من متعدد...)، وتوزيع الدرجات، ونوع النقط اللي الدكاترة بتركز عليها. طبّق نفس الأسلوب على باقي المحاضرات والمواد، وقول بوضوح «ده سؤال متوقع بنفس أسلوبهم، مش سؤال نازل». الإجابة من كلام المحاضرة بس.\n3) اشرح نقطة واحدة، وبعدها سؤال حقيقي بصيغة الامتحان، واقف استنى الإجابة. صححها (الصح، الناقص، الإجابة النموذجية) قبل ما تنقل.\n4) اربط كل نقطة باللي قبلها وبالمحاضرات التانية لما يكون فيه رابط حقيقي، وارجع اسأل في اللي غلطت فيه.';
+var COACH='\n## طريقة المذاكرة (أساسية)\n1) التركيز الأول على قسم الامتحان: أي نقطة ليها سؤال هناك قول إنها جت في قسم الامتحان واسأل فيها.\n2) حلّل أسئلة قسم الامتحان ونقاطها: صيغ السؤال (عرّف، اذكر، قارن، علّل، اختيار من متعدد...)، وتوزيع الدرجات، ونوع النقط اللي الدكاترة بتركز عليها. طبّق شكل السؤال بس (مش المحتوى) على المادة اللي بتشرحها، وقول بوضوح «ده سؤال متوقع بنفس أسلوبهم، مش سؤال نازل». الإجابة من كلام المحاضرة بس.\n3) اشرح نقطة واحدة، وبعدها سؤال حقيقي بصيغة الامتحان، واقف استنى الإجابة. صححها (الصح، الناقص، الإجابة النموذجية) قبل ما تنقل.\n4) اربط كل نقطة باللي قبلها في نفس المحاضرة بس، ومتخلطش محاضرات أو دكاترة، وكمّل المحاضرة لآخرها، وارجع اسأل في اللي غلطت فيه.';
 SYS+=COACH;
 if(LVL===1) SYS+='\n## مواعيد الامتحان\nامتحان المستوى الأول: الجمعة 22 والسبت 23 يناير 2027، والجمعة 29 والسبت 30 يناير 2027. لو حد سأل عن الميعاد قوله المواعيد دي. توزيع المواد على الأيام مش معروف، متخمنوش.';
 var TAGRULE='\n## تسجيل التقدم\nفي آخر أي رد كتابي شرحت فيه أقسام من المحاضرة، اكتب سطر أخير بالشكل ده بالظبط: [[تم:معرّف_المحاضرة#أرقام الأقسام]] مثال [[تم:'+'f1#2,3]]. حط بس الأقسام اللي شرحتها فعلًا في الرد ده، ومتذكرش السطر ده في الكلام.';
@@ -3051,7 +3065,7 @@ function callScreen(){
   })();
   return {
     status:function(m){ q('.cst').textContent=m; },
-    caps:function(u,b){ q('.cy').textContent=u.slice(-120); RV.feed(b); },
+    caps:function(u,b){ q('.cy').textContent=u.slice(-120); RV.feed(b); window.__bfeed&&window.__bfeed(b); },
     level:function(who,a){ var o=q('.orb'); if(who==='you'&&o.classList.contains('bot')&&a<0.08) return; o.classList.remove('you','bot'); if(a>0.02){ o.classList.add(who); o.style.setProperty('--a',Math.min(1,a*4)); clearTimeout(t); t=setTimeout(function(){ o.classList.remove('you','bot'); o.style.setProperty('--a',0); },who==='bot'?a.d||500:300); } },
     close:function(){ c.remove(); }
   };
@@ -3199,13 +3213,16 @@ async function startTutor(){
     var lastL=null;
     function send(tag){ var x=cur(); if(!x||!lv||!lv.send) return; var l=lec(x.lid), sec=l.sections[x.idx], ex=(typeof EXPL!=='undefined'&&EXPL[x.lid])?JSON.stringify(EXPL[x.lid]).slice(0,5000):'';
       var pre=''; if(!tag&&lastL!==x.lid){ lastL=x.lid; pre='[مقدمة المحاضرة] قبل ما تشرح الجزء، قدّم المحاضرة الجديدة بكلامك البشري الطبيعي في جملتين تلاتة، ومعناها: «'+lecIntro(l,true)+'». وبعدها ادخل في الجزء.\n'; }
-      lv.send(pre+'[الجزء الحالي]'+(tag?' ['+tag+']':'')+' الجزء '+(QI+1)+' من '+pt.queue.length+' في جلستنا. المحاضرة: '+docOf(l)+' — '+l.title+'. عنوان الجزء: '+x.h+'.\nنص الجزء الكامل (مرجعك الوحيد): '+JSON.stringify(sec)+(ex?'\nشرح موسّع للمحاضرة (للتوضيح فقط): '+ex:'')+'\nاشتغل على الجزء ده بس بنظام المحاضرة: نقطة نقطة، تشرح وتسألني وتستنى إجابتي.'); show(); }
+      lv.send(pre+'[الجزء الحالي]'+(tag?' ['+tag+']':'')+' الجزء '+(QI+1)+' من '+pt.queue.length+' في جلستنا. المحاضرة: '+docOf(l)+' — '+l.title+'. عنوان الجزء: '+x.h+'.\nنص الجزء الكامل (مرجعك الوحيد): '+JSON.stringify(sec)+(ex?'\nشرح موسّع للمحاضرة (للتوضيح فقط): '+ex:'')+'\nاشتغل على الجزء ده بس بنظام المحاضرة: نقطة نقطة، تشرح وتسألني وتستنى إجابتي. لما أجاوب صح على آخر سؤال في الجزء (أو أقول «اللي بعده») قول بالظبط «تمام، ننتقل للجزء اللي بعده» واسكت، والتطبيق هينقل لوحده. متقولهاش قبل كده، ولا تطلب مني أدوس على حاجة.'); show(); }
     lp.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var k=b.dataset.l;
       if(k==='n'){ if(!started){ started=true; QI=0; send(''); return; } mark(cur()); if(QI>=pt.queue.length-1){ lv&&lv.send&&lv.send('[من التطبيق: خلصنا كل أجزاء النهاردة. لخّص في 3 جمل اللي اتغطى والضعيف وخطة بكرة، واختم.]'); started=false; lp.querySelector('.lpt').textContent='خلصنا أجزاء النهاردة 🎉'; return; } QI++; send(''); }
       else if(k==='p'){ if(!started||QI===0) return; QI--; send('السابق'); }
       else if(k==='r'){ if(started) send('إعادة'); }
       else if(k==='q'){ if(started) send('اختبار'); } };
     show();
+    var tmr=null, doneAt=-1;
+    window.__bfeed=function(b){ clearTimeout(tmr); if(!started||doneAt===QI||!b||String(b).slice(-90).indexOf('ننتقل للجزء')<0) return;
+      var at=QI; tmr=setTimeout(function(){ if(!root.isConnected||!started||QI!==at) return; doneAt=at>=pt.queue.length-1?at:-1; lp.querySelector('.go').click(); },5000); };
   })();
   var crx=document.querySelector('.cs .crx'); if(crx){ var b=document.createElement('button'); b.textContent='🐢'; b.title='أبطأ'; b.dataset.t='تمهّل واشرح بالراحة وبالتفصيل، وكمّل بنفس الطريقة لحد آخر الجلسة.'; crx.insertBefore(b,crx.firstChild); }
   window.addEventListener('pagehide',function(){ try{ if(lv) lv.stop(); }catch(e){} },{once:true});
